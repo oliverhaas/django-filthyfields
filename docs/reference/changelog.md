@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Python 3.15 and 3.15t (free-threaded) wheels. Before, pip on 3.15 built from the sdist and needed a C compiler.
 - Django 6.1 is declared and tested.
 
+### Fixed
+
+- A change to a `copy.copy()` of an instance also showed up as dirty on the original, and the other way round. The copy and the original shared their tracking dicts through Django's shallow `Model.__getstate__`.
+
 ## [2.2.0] - 2026-06-01
 
 ### Added
