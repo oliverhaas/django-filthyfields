@@ -116,7 +116,7 @@ class MyModel(DirtyFieldsMixin, models.Model):
 
 #### `normalise_function`
 
-Custom function to transform values before returning them from `get_dirty_fields()` and `was_dirty_fields()`. Useful when the snapshot value is in a form your application code doesn't want to handle directly, for example converting `Decimal` to `float` for JSON serialization, or coercing custom field types into a canonical comparable form.
+Custom function to transform values before returning them from `get_dirty_fields()` and `get_was_dirty_fields()`. Useful when the snapshot value is in a form your application code doesn't want to handle directly, for example converting `Decimal` to `float` for JSON serialization, or coercing custom field types into a canonical comparable form.
 
 ```python
 from decimal import Decimal
