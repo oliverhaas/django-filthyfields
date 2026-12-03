@@ -4,7 +4,7 @@ old/new values, verify the descriptor records the right baseline.
 
 Path-specific behaviour (FieldFile.save, M2M add/remove, FK by id vs object,
 JSON in-place mutation under TRACK_MUTATIONS) lives in test_core.py and the
-respective per-feature test files — those need bespoke setup.
+respective per-feature test files, since those need bespoke setup.
 """
 
 from __future__ import annotations

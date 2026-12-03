@@ -1,4 +1,4 @@
-"""Diff-based dirty field tracking for Django models — only changed fields are stored."""
+"""Diff-based dirty field tracking for Django models. Only changed fields are stored."""
 
 from __future__ import annotations
 
@@ -68,7 +68,7 @@ class _TrackingFieldFileMixin:
         # a wrong entry to _state_diff. The mixin is the source of truth here.
         # The set is left in __dict__ even when empty so a concurrent thread
         # under free-threading can't pop it between our discard and another
-        # thread's setdefault — set.add/discard/membership are atomic.
+        # thread's setdefault (set.add, discard and membership tests are atomic).
         inflight = instance.__dict__.setdefault("_dirty_filefield_inflight", set())
         inflight.add(field_name)
         try:
@@ -222,7 +222,7 @@ class DirtyFieldsMixin(models.Model, metaclass=_DirtyMeta):
         """
         if "_was_adding" not in self.__dict__:
             raise DirtyStateNotCapturedError(
-                "was_adding read before any save()/asave()/capture_dirty_state() — nothing has been captured yet.",
+                "was_adding read before any save()/asave()/capture_dirty_state(), so nothing has been captured yet.",
             )
         return self._was_adding
 
@@ -322,7 +322,7 @@ class DirtyFieldsMixin(models.Model, metaclass=_DirtyMeta):
         if not self.ENABLE_M2M_CHECK or not self.pk:
             return {}
 
-        # Lazy snapshot on first check — first call returns {}.
+        # Lazy snapshot on first check, so the first call returns {}.
         if "_original_m2m_state" not in self.__dict__:
             self._snapshot_m2m_state()
             return {}
@@ -492,8 +492,8 @@ class DirtyFieldsMixin(models.Model, metaclass=_DirtyMeta):
 
         if "_was_dirty_fields" not in self.__dict__:
             raise DirtyStateNotCapturedError(
-                "get_was_dirty_fields() called before any save()/asave()/capture_dirty_state() — "
-                "nothing has been captured yet.",
+                "get_was_dirty_fields() called before any save()/asave()/capture_dirty_state(), "
+                "so nothing has been captured yet.",
             )
 
         result = dict(self._was_dirty_fields_rel) if check_relationship else dict(self._was_dirty_fields)
@@ -501,7 +501,7 @@ class DirtyFieldsMixin(models.Model, metaclass=_DirtyMeta):
         if check_m2m:
             if "_was_dirty_fields_m2m" not in self.__dict__:
                 raise DirtyStateNotCapturedError(
-                    "check_m2m=True but no M2M state was captured — "
+                    "check_m2m=True, but no M2M state was captured because "
                     "ENABLE_M2M_CHECK was disabled at the time of the last save/capture.",
                 )
             result.update(self._was_dirty_fields_m2m)
@@ -518,7 +518,7 @@ class DirtyFieldsMixin(models.Model, metaclass=_DirtyMeta):
 
 
 def capture_dirty_state(instances: DirtyFieldsMixin | Iterable[DirtyFieldsMixin]) -> None:
-    """Snapshot dirty state — call before ``bulk_update()`` so ``was_dirty()`` works after. Accepts a single instance or an iterable."""
+    """Snapshot dirty state. Call before ``bulk_update()`` so ``was_dirty()`` works after. Accepts a single instance or an iterable."""
     if isinstance(instances, DirtyFieldsMixin):
         instances = (instances,)
     for instance in instances:
@@ -529,7 +529,7 @@ def reset_dirty_state(
     instances: DirtyFieldsMixin | Iterable[DirtyFieldsMixin],
     fields: Iterable[str] | None = None,
 ) -> None:
-    """Clear dirty state — call after ``bulk_update()``. ``fields`` accepts name or attname. Accepts a single instance or an iterable."""
+    """Clear dirty state. Call after ``bulk_update()``. ``fields`` accepts name or attname. Accepts a single instance or an iterable."""
     if isinstance(instances, DirtyFieldsMixin):
         instances = (instances,)
     field_list = list(fields) if fields is not None else None

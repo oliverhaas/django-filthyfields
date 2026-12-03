@@ -8,8 +8,8 @@ The ``-s`` flag disables output capture so the result table is visible.
 
 Two tests live here:
 
-* ``test_benchmark_suite`` — in-process, compares plain Django vs this fork.
-* ``test_benchmark_vs_upstream`` — 3-way comparison against upstream
+* ``test_benchmark_suite``: in-process, compares plain Django vs this fork.
+* ``test_benchmark_vs_upstream``: 3-way comparison against upstream
   ``django-dirtyfields``. Spins up a throw-away venv via ``uv``, runs
   :mod:`tests._upstream_benchmark_runner` there, and merges its numbers with
   the in-process ones. First run is slow (venv setup); subsequent runs reuse
@@ -124,7 +124,7 @@ def test_benchmark_suite(populated_benchmark_db, capsys):
     with capsys.disabled():
         print()
         print("=" * 85)
-        print(f"Dirty Field Tracking Benchmark — Python {_py()}")
+        print(f"Dirty Field Tracking Benchmark (Python {_py()})")
         print("=" * 85)
         print(f"Instances: {N_INSTANCES:,} | Fields: 20 | Iterations: {ITERATIONS}")
         print()
@@ -205,7 +205,7 @@ def test_benchmark_vs_upstream(populated_benchmark_db, capsys):
     with capsys.disabled():
         print()
         print("=" * 100)
-        print(f"3-way Benchmark — Python {_py()}")
+        print(f"3-way Benchmark (Python {_py()})")
         print("=" * 100)
         print(f"Instances: {N_INSTANCES:,} | Fields: 20 | Iterations: {ITERATIONS}")
         print()

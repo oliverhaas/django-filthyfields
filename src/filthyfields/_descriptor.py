@@ -71,10 +71,10 @@ _IMMUTABLE_TYPES = frozenset(
 )
 
 # Isinstance fallback for subclasses of immutable bases (IntEnum, SafeString,
-# pathlib subclasses, user-defined subclasses) — safe to share by reference.
+# pathlib subclasses, user-defined subclasses). These are safe to share by reference.
 _IMMUTABLE_BASES: tuple[type, ...] = (str, int, bytes, PurePath)
 
-# Mutable container types — snapshotted on first __get__ when TRACK_MUTATIONS is on.
+# Mutable container types. TRACK_MUTATIONS snapshots these on first __get__.
 _MUTABLE_TYPES = frozenset((dict, list, set, bytearray))
 
 
@@ -142,7 +142,7 @@ class DiffDescriptor:
         try:
             value = d[self._attname]
         except KeyError:
-            # Django's DeferredAttribute fetches AND populates __dict__ — re-read
+            # Django's DeferredAttribute fetches AND populates __dict__. Re-read it
             # so TRACK_MUTATIONS below also sees deferred values.
             value = self._deferred_attr.__get__(instance, cls)
 

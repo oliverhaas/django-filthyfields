@@ -67,7 +67,7 @@ filthyfields = ["py.typed"]
 [tool.setuptools.exclude-package-data]
 filthyfields = ["*.c", "*.html"]
 
-# cibuildwheel config — builds the wheel matrix in CI.
+# cibuildwheel config for the CI wheel matrix.
 # One wheel per supported CPython, regular and free-threaded (t).
 [tool.cibuildwheel]
 build = ["cp314-*", "cp314t-*", "cp315-*", "cp315t-*"]
@@ -75,7 +75,7 @@ build-verbosity = 1
 # Smoke-test the wheel: configure a minimal Django (no apps), then import
 # the compiled descriptor. Importing `filthyfields` triggers loading
 # `DirtyFieldsMixin`, which is a Django Model subclass and so needs apps
-# ready — `settings.configure() + django.setup()` with empty INSTALLED_APPS
+# ready. `settings.configure() + django.setup()` with empty INSTALLED_APPS
 # is the smallest viable setup.
 test-command = "python -c \"from django.conf import settings; settings.configure(INSTALLED_APPS=[]); import django; django.setup(); from filthyfields._descriptor import DiffDescriptor; print(DiffDescriptor)\""
 

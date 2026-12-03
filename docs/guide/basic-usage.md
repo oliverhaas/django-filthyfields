@@ -159,7 +159,7 @@ True
 
 ## F() Expressions
 
-`F()` (and other ORM expressions like `Concat`, `Func`) are not reported as dirty — they're directives the ORM resolves at save time, not values to diff against.
+`F()` (and other ORM expressions like `Concat`, `Func`) are not reported as dirty. They're directives the ORM resolves at save time, not values to diff against.
 
 ```python
 from django.db.models import F
@@ -182,7 +182,7 @@ On Django 6.0+, `save()` [auto-refreshes expression-assigned fields](https://doc
 {'count': 6}
 ```
 
-`save(update_fields={...})` skips the auto-refresh for fields not in `update_fields` — the unresolved expression sticks around until the next full save or `refresh_from_db()`.
+`save(update_fields={...})` skips the auto-refresh for fields not in `update_fields`, so the unresolved expression sticks around until the next full save or `refresh_from_db()`.
 
 ## New (Unsaved) Models
 
