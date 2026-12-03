@@ -47,7 +47,7 @@ Saves only the fields that have been modified, rather than all fields.
 
 This can be more efficient than `save()` when you've only modified a few fields on a model with many fields.
 
-### `was_dirty(check_relationship=False)`
+### `was_dirty(check_relationship=False, check_m2m=False)`
 
 Check if the instance was dirty before the last save. Useful in `post_save` signals or after saving to know what changed.
 
@@ -60,7 +60,7 @@ False
 True
 ```
 
-### `get_was_dirty_fields(check_relationship=False)`
+### `get_was_dirty_fields(check_relationship=False, check_m2m=False)`
 
 Get the fields that were dirty before the last save.
 

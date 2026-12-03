@@ -12,9 +12,9 @@ Dirty means that field in-memory and database values are different.
 
 ## Why This Project?
 
-The original django-dirtyfields captures model state by snapshotting every field on instance initialization, meaning every field value is copied on every model load, regardless of whether you'll modify the instance. There are approaches given by django-dirtyfields to alleviate that, but they are somewhat manual, and the performance penalty is noticable in many use cases.
+The original django-dirtyfields captures model state by snapshotting every field on instance initialization, meaning every field value is copied on every model load, regardless of whether you'll modify the instance. There are approaches given by django-dirtyfields to alleviate that, but they are somewhat manual, and the performance penalty is noticeable in many use cases.
 
-This project main improvement is a lazy descriptor-based tracking instead of snapshotting, which for typical use cases has almost always less overhead.
+The main improvement of this project is lazy, descriptor-based tracking instead of snapshotting, which almost always has less overhead in typical use.
 
 ### Benchmark Results
 
