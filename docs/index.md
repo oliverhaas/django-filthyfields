@@ -35,9 +35,10 @@ Run the benchmark yourself: `uv run pytest tests/test_benchmark.py -m benchmark 
 
 ## Compatibility
 
-| Django | Python      |
-|--------|-------------|
-| 6.0    | 3.14, 3.14t |
+| Django | Python                   |
+|--------|--------------------------|
+| 6.0    | 3.14, 3.14t              |
+| 6.1    | 3.14, 3.14t, 3.15, 3.15t |
 
 ## Quick Example
 
