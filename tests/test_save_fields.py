@@ -1,4 +1,3 @@
-import django
 import pytest
 from django.db.models import F, Value
 from django.db.models.functions import Concat
@@ -200,7 +199,6 @@ def test_f_objects_not_tracked():
     assert tm.get_dirty_fields() == {"counter": 1}
 
 
-@pytest.mark.skipif(django.VERSION < (6, 0), reason="tests Django 6.0+ F() auto-refresh behavior")
 @pytest.mark.django_db
 def test_f_objects_auto_refresh_django6():
     """In Django 6.0+, F() assignments are auto-refreshed after save().
@@ -224,7 +222,6 @@ def test_f_objects_auto_refresh_django6():
     assert tm.get_dirty_fields() == {"counter": 1}
 
 
-@pytest.mark.skipif(django.VERSION < (6, 0), reason="tests Django 6.0+ F() auto-refresh behavior")
 @pytest.mark.django_db
 def test_f_objects_with_update_fields_django6():
     """F() with update_fields specified - Django 6.0+ behavior."""
@@ -243,7 +240,6 @@ def test_f_objects_with_update_fields_django6():
     assert tm.get_dirty_fields() == {"counter": 1}
 
 
-@pytest.mark.skipif(django.VERSION < (6, 0), reason="tests Django 6.0+ F() behavior")
 @pytest.mark.django_db
 def test_concat_expression_django6():
     """Test Concat F() expression with Django 6.0+ auto-refresh."""
@@ -264,7 +260,6 @@ def test_concat_expression_django6():
     assert tm.get_dirty_fields() == {"characters": "abcdef"}
 
 
-@pytest.mark.skipif(django.VERSION < (6, 0), reason="tests Django 6.0+ F() behavior")
 @pytest.mark.django_db
 def test_expression_with_update_fields_for_different_field_django6():
     """An F-bearing field isn't refreshed when save(update_fields=...) excludes it."""
