@@ -30,14 +30,19 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
+    env:
+      # Without this, uv sync and uv run take the interpreter from .python-version.
+      UV_PYTHON: ${{ matrix.python }}
     strategy:
       fail-fast: false
       matrix:
         include:
           - python: "3.14"
             django: "6.0"
+          - python: "3.14"
+            django: "6.1"
           - python: "3.14t"
-            django: "6.0"
+            django: "6.1"
     steps:
       - uses: actions/checkout@v7
 
@@ -53,4 +58,5 @@ jobs:
           uv pip install "Django~=${{ matrix.django }}.0"
 
       - name: Run tests
-        run: uv run pytest -n auto
+        # --no-sync keeps the Django version installed above; a plain uv run syncs back to the lockfile.
+        run: uv run --no-sync pytest -n auto
