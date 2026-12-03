@@ -64,3 +64,17 @@ jobs:
       - name: Run tests
         # --no-sync keeps the Django version installed above; a plain uv run syncs back to the lockfile.
         run: uv run --no-sync pytest -n auto
+
+  # The same build as publish.yml, so a release is never the first run of the wheel build.
+  build_wheels:
+    name: Wheels on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build wheels
+        uses: pypa/cibuildwheel@v4.3.5
