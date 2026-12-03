@@ -108,8 +108,8 @@ class DiffDescriptor:
     _field: Any
     _attname: str
     _field_name: str
-    _is_relation: cython.bint
-    _track_mutations: cython.bint
+    _is_relation: cython.bint  # ty: ignore[invalid-type-form]
+    _track_mutations: cython.bint  # ty: ignore[invalid-type-form]
 
     def __init__(
         self,
@@ -126,7 +126,7 @@ class DiffDescriptor:
 
     @cython.cfunc  # type: ignore[untyped-decorator]
     @cython.inline  # type: ignore[untyped-decorator]
-    def _values_equal(self, val1: Any, val2: Any) -> cython.bint:
+    def _values_equal(self, val1: Any, val2: Any) -> cython.bint:  # ty: ignore[invalid-type-form]
         if type(val1) is type(val2):
             return val1 == val2
         # Different types: try field.to_python() to coerce, fall back to raw ==
