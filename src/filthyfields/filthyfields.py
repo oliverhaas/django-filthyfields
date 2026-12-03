@@ -58,9 +58,9 @@ class _TrackingFieldFileMixin:
     """``FieldFile`` mixin that records ``save()`` / ``delete()`` into the instance's diff."""
 
     def save(self, name: str, content: File[Any], save: bool = True) -> None:
-        instance = self.instance  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
-        field_name = self.field.name  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
-        old_name = self.name or ""  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
+        instance = self.instance  # ty: ignore[missing-attribute]
+        field_name = self.field.name  # ty: ignore[missing-attribute]
+        old_name = self.name or ""  # ty: ignore[missing-attribute]
         # Suppress _FileDiffDescriptor tracking during super().save: Django's
         # FieldFile.save mutates self.name then calls _set_instance_attribute,
         # which (for ImageFieldFile) does setattr(instance, attname, content).
@@ -72,19 +72,19 @@ class _TrackingFieldFileMixin:
         inflight = instance.__dict__.setdefault("_dirty_filefield_inflight", set())
         inflight.add(field_name)
         try:
-            super().save(name, content, save=save)  # type: ignore[misc]  # ty: ignore[missing-attribute]
+            super().save(name, content, save=save)  # ty: ignore[missing-attribute]
         finally:
             inflight.discard(field_name)
-        new_name = self.name or ""  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
+        new_name = self.name or ""  # ty: ignore[missing-attribute]
         if not instance._state.adding:
             _track_file_change(instance, field_name, old_name, new_name)
 
     def delete(self, save: bool = True) -> None:
-        old_name = self.name or ""  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
-        super().delete(save=save)  # type: ignore[misc]  # ty: ignore[missing-attribute]
-        instance = self.instance  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
+        old_name = self.name or ""  # ty: ignore[missing-attribute]
+        super().delete(save=save)  # ty: ignore[missing-attribute]
+        instance = self.instance  # ty: ignore[missing-attribute]
         if not instance._state.adding:
-            _track_file_change(instance, self.field.name, old_name, "")  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
+            _track_file_change(instance, self.field.name, old_name, "")  # ty: ignore[missing-attribute]
 
 
 _TRACKING_ATTR_CLASS_CACHE: dict[type[FieldFile], type[FieldFile]] = {}
