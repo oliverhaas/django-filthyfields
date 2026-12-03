@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Python 3.15 and 3.15t (free-threaded) wheels. Before, pip on 3.15 built from the sdist and needed a C compiler.
+- Django 6.1 is declared and tested.
+
 ## [2.2.0] - 2026-06-01
 
 ### Added
