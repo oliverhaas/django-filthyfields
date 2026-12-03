@@ -40,8 +40,8 @@ dev = [
   "django-stubs==6.1.2",
   "pillow==13.0.0",
   "pre-commit==4.7.0",
-  "pytest==9.1.1",
-  "pytest-asyncio==1.4.1.post1",
+  "pytest==9.2.0",
+  "pytest-asyncio==1.5.0",
   "pytest-cov==7.1.0",
   "pytest-django==4.14.0",
   "pytest-xdist==3.8.0",
@@ -156,6 +156,7 @@ pythonpath = ["src", "."]
 testpaths = ["tests"]
 filterwarnings = ["error"]
 addopts = ["-m", "not benchmark"]
+asyncio_default_fixture_loop_scope = "function"
 markers = [
   "unit: marks tests as unit tests",
   "integration: marks tests as integration tests",
