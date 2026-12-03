@@ -9,7 +9,7 @@ respective per-feature test files — those need bespoke setup.
 
 from __future__ import annotations
 
-import datetime
+import datetime as dt
 import uuid
 from decimal import Decimal
 from typing import Any
@@ -35,10 +35,10 @@ ORIGINAL_VALUES: dict[str, Any] = {
     "positive_integer": 100,
     "float_value": 3.14,
     "decimal": Decimal("1.23"),
-    "date": datetime.date(2024, 1, 1),
-    "datetime": datetime.datetime(2024, 1, 1, 12, 0, tzinfo=datetime.UTC),
-    "time": datetime.time(12, 0),
-    "duration": datetime.timedelta(days=1),
+    "date": dt.date(2024, 1, 1),
+    "datetime": dt.datetime(2024, 1, 1, 12, 0, tzinfo=dt.UTC),
+    "time": dt.time(12, 0),
+    "duration": dt.timedelta(days=1),
     "uuid": uuid.UUID("00000000-0000-0000-0000-000000000001"),
     "binary": b"abc",
     "json": {"a": 1},
@@ -59,10 +59,10 @@ NEW_VALUES: dict[str, Any] = {
     "positive_integer": 200,
     "float_value": 2.71,
     "decimal": Decimal("4.56"),
-    "date": datetime.date(2025, 6, 15),
-    "datetime": datetime.datetime(2025, 6, 15, 9, 30, tzinfo=datetime.UTC),
-    "time": datetime.time(9, 30),
-    "duration": datetime.timedelta(hours=2),
+    "date": dt.date(2025, 6, 15),
+    "datetime": dt.datetime(2025, 6, 15, 9, 30, tzinfo=dt.UTC),
+    "time": dt.time(9, 30),
+    "duration": dt.timedelta(hours=2),
     "uuid": uuid.UUID("00000000-0000-0000-0000-000000000002"),
     "binary": b"xyz",
     "json": {"a": 2, "b": [1, 2]},

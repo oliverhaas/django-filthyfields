@@ -45,7 +45,7 @@ dev = [
   "pytest-cov==7.1.0",
   "pytest-django==4.14.0",
   "pytest-xdist==3.8.0",
-  "ruff==0.15.12",
+  "ruff==0.17.6",
   "setuptools==84.2.1",
   "ty==1.1.0",
 ]
@@ -97,6 +97,7 @@ ignore = [
   "ARG002",
   "C901",    # Some functions are inherently complex
   "COM812",  # Conflicts with ruff-format
+  "CPY001",  # LICENSE covers the whole package; no per-file headers
   "D",       # Docstrings - too extensive
   "DJ012",   # Method order in models follows our conventions
   "E5",      # 120 char limit is sufficient
