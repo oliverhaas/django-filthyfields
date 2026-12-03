@@ -38,7 +38,6 @@ Repository = "https://github.com/oliverhaas/django-filthyfields.git"
 dev = [
   "cython==3.3.2",
   "django-stubs==6.1.2",
-  "mypy==2.4.1",
   "pillow==13.0.0",
   "pre-commit==4.7.0",
   "pytest==9.1.1",
@@ -175,13 +174,5 @@ exclude_lines = [
   "raise NotImplementedError",
 ]
 
-[tool.mypy]
-python_version = "3.14"
-strict = true
-plugins = ["mypy_django_plugin.main"]
-
 [tool.ty.environment]
 python-version = "3.14"
-
-[tool.django-stubs]
-django_settings_module = "tests.django_settings"

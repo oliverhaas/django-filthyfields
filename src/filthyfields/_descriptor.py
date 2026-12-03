@@ -20,7 +20,7 @@ from typing import TYPE_CHECKING, Any
 from uuid import UUID
 
 try:
-    import cython  # type: ignore[import-untyped]
+    import cython
 except ImportError:  # pragma: no cover - pure-Python fallback when cython not installed
 
     class _CythonStub:
@@ -78,7 +78,7 @@ _IMMUTABLE_BASES: tuple[type, ...] = (str, int, bytes, PurePath)
 _MUTABLE_TYPES = frozenset((dict, list, set, bytearray))
 
 
-@cython.ccall  # type: ignore[untyped-decorator]
+@cython.ccall
 def _normalize_value(value: Any) -> Any:
     """Snapshot-friendly copy: by reference for immutables, shallow or deep for containers."""
     if value is None or type(value) in _IMMUTABLE_TYPES or isinstance(value, _IMMUTABLE_BASES):
@@ -124,8 +124,8 @@ class DiffDescriptor:
         self._is_relation = field.remote_field is not None
         self._track_mutations = track_mutations
 
-    @cython.cfunc  # type: ignore[untyped-decorator]
-    @cython.inline  # type: ignore[untyped-decorator]
+    @cython.cfunc
+    @cython.inline
     def _values_equal(self, val1: Any, val2: Any) -> cython.bint:  # ty: ignore[invalid-type-form]
         if type(val1) is type(val2):
             return val1 == val2
