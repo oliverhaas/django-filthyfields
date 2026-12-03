@@ -1,3 +1,4 @@
+import copy
 import io
 
 import django
@@ -223,6 +224,18 @@ def test_refresh_from_db_position_args_with_queryset():
     assert tm.boolean is False
     assert tm.characters == "old value"
     assert tm.get_dirty_fields() == {"boolean": True}
+
+
+@pytest.mark.django_db
+def test_shallow_copy_has_own_dirty_state():
+    tm = ModelTest.objects.create(characters="old value")
+    tm.characters = "new value"
+    tm_copy = copy.copy(tm)
+
+    tm_copy.boolean = False
+
+    assert tm.get_dirty_fields() == {"characters": "old value"}
+    assert tm_copy.get_dirty_fields() == {"boolean": True, "characters": "old value"}
 
 
 @pytest.mark.django_db

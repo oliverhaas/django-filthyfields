@@ -289,6 +289,21 @@ class DirtyFieldsMixin(models.Model, metaclass=_DirtyMeta):
         await super().arefresh_from_db(using=using, fields=fields, from_queryset=from_queryset)
         self._dirty_reset_state(fields=fields)
 
+    def __getstate__(self) -> dict[str, Any]:
+        # copy.copy() builds the copy from this state. Give the copy its own tracking
+        # containers, as Django does for _state.fields_cache.
+        state = super().__getstate__()
+        for key in (
+            "_state_diff",
+            "_state_diff_rel",
+            "_state_mut_snapshot",
+            "_original_m2m_state",
+            "_dirty_filefield_inflight",
+        ):
+            if key in state:
+                state[key] = state[key].copy()
+        return state
+
     def _as_dict_m2m(self) -> dict[str, set[Any]]:
         if not self.pk:
             return {}
