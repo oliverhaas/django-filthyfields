@@ -1,7 +1,6 @@
 import copy
 import io
 
-import django
 import pytest
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
@@ -198,7 +197,6 @@ def test_refresh_from_db_position_args():
     assert tm.get_dirty_fields() == {}
 
 
-@pytest.mark.skipif(django.VERSION < (5, 1), reason="requires django 5.1 or higher")
 @pytest.mark.django_db
 def test_refresh_from_db_with_from_queryset():
     tm = ModelTest.objects.create(characters="old value")
@@ -212,7 +210,6 @@ def test_refresh_from_db_with_from_queryset():
     assert tm.get_dirty_fields() == {"boolean": True}
 
 
-@pytest.mark.skipif(django.VERSION < (5, 1), reason="requires django 5.1 or higher")
 @pytest.mark.django_db
 def test_refresh_from_db_position_args_with_queryset():
     tm = ModelTest.objects.create(characters="old value")
