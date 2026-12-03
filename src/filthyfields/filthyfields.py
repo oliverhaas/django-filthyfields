@@ -58,9 +58,9 @@ class _TrackingFieldFileMixin:
     """``FieldFile`` mixin that records ``save()`` / ``delete()`` into the instance's diff."""
 
     def save(self, name: str, content: File[Any], save: bool = True) -> None:
-        instance = self.instance  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
-        field_name = self.field.name  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
-        old_name = self.name or ""  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
+        instance = self.instance  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
+        field_name = self.field.name  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
+        old_name = self.name or ""  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
         # Suppress _FileDiffDescriptor tracking during super().save: Django's
         # FieldFile.save mutates self.name then calls _set_instance_attribute,
         # which (for ImageFieldFile) does setattr(instance, attname, content).
@@ -72,19 +72,19 @@ class _TrackingFieldFileMixin:
         inflight = instance.__dict__.setdefault("_dirty_filefield_inflight", set())
         inflight.add(field_name)
         try:
-            super().save(name, content, save=save)  # type: ignore[misc]  # ty: ignore[unresolved-attribute]
+            super().save(name, content, save=save)  # type: ignore[misc]  # ty: ignore[missing-attribute]
         finally:
             inflight.discard(field_name)
-        new_name = self.name or ""  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
+        new_name = self.name or ""  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
         if not instance._state.adding:
             _track_file_change(instance, field_name, old_name, new_name)
 
     def delete(self, save: bool = True) -> None:
-        old_name = self.name or ""  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
-        super().delete(save=save)  # type: ignore[misc]  # ty: ignore[unresolved-attribute]
-        instance = self.instance  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
+        old_name = self.name or ""  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
+        super().delete(save=save)  # type: ignore[misc]  # ty: ignore[missing-attribute]
+        instance = self.instance  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
         if not instance._state.adding:
-            _track_file_change(instance, self.field.name, old_name, "")  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
+            _track_file_change(instance, self.field.name, old_name, "")  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
 
 
 _TRACKING_ATTR_CLASS_CACHE: dict[type[FieldFile], type[FieldFile]] = {}
@@ -155,7 +155,7 @@ class _DirtyMeta(ModelBase):
 
         # Proxy models still need descriptor install when they're the first
         # DirtyFields class in the MRO (proxying a plain Django model).
-        if not hasattr(cls, "_meta") or cls._meta.abstract:  # ty: ignore[unresolved-attribute]
+        if not hasattr(cls, "_meta") or cls._meta.abstract:  # ty: ignore[invalid-attribute-access, missing-attribute]
             return cls
 
         if (
@@ -167,7 +167,7 @@ class _DirtyMeta(ModelBase):
             )
 
         track_mutations = bool(getattr(cls, "TRACK_MUTATIONS", False))
-        for field in cls._meta.concrete_fields:  # ty: ignore[unresolved-attribute]
+        for field in cls._meta.concrete_fields:  # ty: ignore[invalid-attribute-access, missing-attribute]
             attr = getattr(cls, field.attname, None)
             if type(attr) in (DeferredAttribute, ForeignKeyDeferredAttribute):
                 setattr(cls, field.attname, DiffDescriptor(field, attr, track_mutations))
@@ -271,7 +271,7 @@ class DirtyFieldsMixin(models.Model, metaclass=_DirtyMeta):
         if dirty_reset:
             self._dirty_reset_state(fields=kwargs.get("update_fields"))
 
-    def refresh_from_db(  # ty: ignore[invalid-method-override]
+    def refresh_from_db(
         self,
         using: str | None = None,
         fields: Iterable[str] | None = None,
@@ -280,7 +280,7 @@ class DirtyFieldsMixin(models.Model, metaclass=_DirtyMeta):
         super().refresh_from_db(using=using, fields=fields, from_queryset=from_queryset)
         self._dirty_reset_state(fields=fields)
 
-    async def arefresh_from_db(  # ty: ignore[invalid-method-override]
+    async def arefresh_from_db(
         self,
         using: str | None = None,
         fields: Iterable[str] | None = None,
