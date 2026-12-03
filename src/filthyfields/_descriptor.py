@@ -42,7 +42,7 @@ except ImportError:  # pragma: no cover - pure-Python fallback when cython not i
         def inline(fn: Any) -> Any:
             return fn
 
-    cython = _CythonStub()  # ty: ignore[invalid-assignment]
+    cython = _CythonStub()
 
 from django.core.exceptions import ValidationError
 from django.core.files import File
