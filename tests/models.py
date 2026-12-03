@@ -117,7 +117,7 @@ class JSONFieldModel(DirtyFieldsMixin, models.Model):
 
 
 class JSONFieldTrackMutationsModel(DirtyFieldsMixin, models.Model):
-    """Variant with TRACK_MUTATIONS enabled — detects in-place mutations of mutable values."""
+    """Variant with TRACK_MUTATIONS enabled, which detects in-place mutations of mutable values."""
 
     TRACK_MUTATIONS = True
 
@@ -187,7 +187,7 @@ class CurrentDatetimeModelTest(DirtyFieldsMixin, models.Model):
 
 
 # Custom-callable hooks (covers the (callable, kwargs) tuple contract for
-# compare_function and normalise_function — outside the timezone helper).
+# compare_function and normalise_function, outside the timezone helper).
 def _abs_equal(new_value, old_value, *, tolerance=0):
     """Equal if absolute values match within tolerance."""
     return abs(abs(new_value) - abs(old_value)) <= tolerance

@@ -4,7 +4,7 @@ Used by both :mod:`tests.test_benchmark` (in-process, compares plain Django vs t
 fork) and :mod:`tests._upstream_benchmark_runner` (runs in a separate venv with
 upstream ``django-dirtyfields`` installed, for the 3-way comparison test).
 
-Must not import anything that only exists in this package's env — the upstream
+Must not import anything that only exists in this package's env. The upstream
 runner invokes it from a venv that only has Django and upstream django-dirtyfields.
 """
 

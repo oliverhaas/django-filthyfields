@@ -44,7 +44,7 @@ async def test_asave_captures_was_adding():
     tm = ModelTest(characters="new")
     assert tm.is_adding is True
     with pytest.raises(DirtyStateNotCapturedError):
-        tm.was_adding  # noqa: B018 — nothing captured yet
+        tm.was_adding  # noqa: B018
 
     await tm.asave()
     assert tm.is_adding is False
@@ -64,7 +64,7 @@ async def test_asave_with_update_fields():
 
     await tm.asave(update_fields=["boolean"])
 
-    # `boolean` was persisted — clean. `characters` was not — still dirty.
+    # `boolean` was persisted and is clean. `characters` was not and is still dirty.
     assert tm.get_dirty_fields() == {"characters": "original"}
 
 

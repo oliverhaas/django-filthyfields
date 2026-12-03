@@ -79,8 +79,8 @@ def test_save_with_update_fields_only_resets_those_fields():
 
     tm.save(update_fields=["boolean"])
 
-    # `boolean` was persisted — clean
-    # `characters` was NOT persisted — still dirty
+    # `boolean` was persisted, so it is clean
+    # `characters` was NOT persisted, so it is still dirty
     assert tm.get_dirty_fields() == {"characters": "abc"}
 
     tm.save(update_fields=["characters"])
@@ -183,7 +183,7 @@ def test_save_dirty_kwargs_not_forwarded_to_django():
 
 @pytest.mark.django_db
 def test_f_objects_not_tracked():
-    """F objects and other ORM expressions aren't tracked — Django evaluates them at save time."""
+    """F objects and other ORM expressions aren't tracked because Django evaluates them at save time."""
     tm = ExpressionModelTest.objects.create(counter=0)
     assert tm.counter == 0
     assert tm.get_dirty_fields() == {}
@@ -269,7 +269,7 @@ def test_expression_with_update_fields_for_different_field_django6():
     tm.characters = Concat(F("characters"), Value("def"))
     assert tm.get_dirty_fields() == {}
 
-    # Save a different field — auto-refresh skips `characters` since it's not in update_fields.
+    # Save a different field. Auto-refresh skips `characters` since it's not in update_fields.
     tm.save(update_fields={"boolean"})
     assert tm.get_dirty_fields() == {}
 

@@ -91,7 +91,7 @@ class MyModel(DirtyFieldsMixin, models.Model):
 **Default:** `False`
 
 !!! note "Cost"
-    A `deepcopy` per mutable-valued field on first read. Leave off when you only reassign fields — the default is correct and free for the common case.
+    A `deepcopy` per mutable-valued field on first read. Leave it off when you only reassign fields. The default is correct and free for the common case.
 
 ---
 
@@ -116,7 +116,7 @@ class MyModel(DirtyFieldsMixin, models.Model):
 
 #### `normalise_function`
 
-Custom function to transform values before returning them from `get_dirty_fields()` and `was_dirty_fields()`. Useful when the snapshot value is in a form your application code doesn't want to handle directly — e.g. converting `Decimal` to `float` for JSON serialization, or coercing custom field types into a canonical comparable form.
+Custom function to transform values before returning them from `get_dirty_fields()` and `was_dirty_fields()`. Useful when the snapshot value is in a form your application code doesn't want to handle directly, for example converting `Decimal` to `float` for JSON serialization, or coercing custom field types into a canonical comparable form.
 
 ```python
 from decimal import Decimal
@@ -293,7 +293,7 @@ Get fields that were dirty before the last save.
 
 Whether this instance is unsaved. Mirrors `self._state.adding`.
 
-**Returns:** `bool` — `True` for instances that haven't been INSERTed yet
+**Returns:** `bool` - `True` for instances that haven't been INSERTed yet
 
 **Example:**
 

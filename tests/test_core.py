@@ -316,7 +316,7 @@ def test_filefield_delete_after_refresh_records_baseline(isolated_media_root):
 
 @pytest.mark.django_db
 def test_filefield_consecutive_saves_preserve_db_baseline(isolated_media_root):
-    """Two .save() calls in a row — diff points at the DB baseline, not the
+    """Two .save() calls in a row. The diff points at the DB baseline, not the
     intermediate name."""
     tm = FileFieldModel.objects.create(file1=ContentFile(b"first", name="a.txt"))
     original_name = tm.file1.name
@@ -331,7 +331,7 @@ def test_filefield_consecutive_saves_preserve_db_baseline(isolated_media_root):
 @pytest.mark.django_db
 def test_filefield_save_recovers_after_storage_exception(isolated_media_root, monkeypatch):
     """If storage.save raises, dirty state stays clean and a later .save()
-    still tracks correctly — i.e. the failed call doesn't leave the field
+    still tracks correctly, i.e. the failed call doesn't leave the field
     permanently flagged as in-flight."""
     tm = FileFieldModel.objects.create(file1=ContentFile(b"first", name="a.txt"))
     original_name = tm.file1.name
@@ -371,8 +371,8 @@ def test_imagefield_save_after_refresh_records_baseline(isolated_media_root):
 
 @pytest.mark.django_db
 def test_imagefield_direct_assignment_tracked(isolated_media_root):
-    """The descriptor remains the cheap path for plain assignment — no
-    FieldFile.save in flight, so the in-flight check must not interfere."""
+    """The descriptor remains the cheap path for plain assignment. No
+    FieldFile.save is in flight, so the in-flight check must not interfere."""
     tm = ImageFieldModel.objects.create(image1=ContentFile(_png_bytes(), name="a.png"))
     original_name = tm.image1.name
     tm.refresh_from_db()
@@ -467,7 +467,7 @@ def test_is_adding_and_was_adding():
     tm = ModelTest(characters="new")
     assert tm.is_adding is True
     with pytest.raises(DirtyStateNotCapturedError):
-        tm.was_adding  # noqa: B018 — nothing captured yet
+        tm.was_adding  # noqa: B018
 
     tm.save()
     assert tm.is_adding is False
